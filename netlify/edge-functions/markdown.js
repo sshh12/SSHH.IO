@@ -4,13 +4,11 @@
 
 const MD_FOR = {
   '/': '/index.md',
-  '/code': '/code.md',
   '/coffee-chat': '/coffee-chat.md',
   '/about': '/about.md',
   '/writing': '/writing.md',
   '/privacy': '/privacy.md',
   '/developers': '/developers.md',
-  '/contact': '/contact.md',
 };
 
 // Parse an Accept header into [{type, q}] entries.
@@ -81,5 +79,5 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ['/', '/code', '/coffee-chat', '/about', '/writing', '/privacy', '/developers', '/contact'],
+  path: ['/', '/coffee-chat', '/about', '/writing', '/privacy', '/developers'],
 };

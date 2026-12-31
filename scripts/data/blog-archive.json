@@ -1,5 +1,29 @@
 [
  {
+  "slug": "100-coffee-chats",
+  "title": "100 Coffee Chats",
+  "subtitle": "Reflections and learnings from coffee chats over the last year.",
+  "date": "2026-12-14T16:54:14.891Z",
+  "url": "https://blog.sshh.io/p/100-coffee-chats",
+  "description": "A personal blog on AI, software engineering, and cybersecurity."
+ },
+ {
+  "slug": "i-asked-100-agents-to-hack-me",
+  "title": "I Asked 100 Agents to Hack Me",
+  "subtitle": "Exploring how far abliterated open-source agents can get in 2026.",
+  "date": "2026-09-08T14:23:34.430Z",
+  "url": "https://blog.sshh.io/p/i-asked-100-agents-to-hack-me",
+  "description": "Exploring how far abliterated open-source agents can get in 2026."
+ },
+ {
+  "slug": "the-harness-is-the-company",
+  "title": "The Harness Is the Company",
+  "subtitle": "Why SaaS business is now a harness one.",
+  "date": "2026-08-24T14:21:48.265Z",
+  "url": "https://blog.sshh.io/p/the-harness-is-the-company",
+  "description": "Why SaaS business is now a harness one."
+ },
+ {
   "slug": "how-i-use-ai-in-2026-coding-writing",
   "title": "How I use AI in 2026 (Coding, Writing, Learning, Assistant-ing)",
   "subtitle": "A personal update to \"How I use AI (2025)\".",

@@ -6,21 +6,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Shrivu Shankar</title>
 
-  <!-- Favicons -->
+  <!-- shared-head:start — generate-agent-surface.mjs copies this block verbatim
+       into every static page and 404.html. Edit it here only. -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
-
-  <!-- Theme -->
   <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1a1917" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <!-- Theme follows the OS; ?theme=light|dark overrides it for that page load. -->
+  <script>(function(d,t){d.classList.add('js');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)})(document.documentElement,new URLSearchParams(location.search).get('theme'))</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- The headline font, latin subset (it paints first). -->
+  <link rel="preload" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Schibsted+Grotesk:wght@400..600&display=swap" rel="stylesheet" />
+  <!-- Mounts the decorative footer (<canvas class="shear">) at the end of <body>. -->
+  <script type="module" src="/shear.js"></script>
+  <!-- shared-head:end -->
+  <link rel="stylesheet" href="/src/index.css" />
 
   <!-- SEO -->
-  <meta name="description" content="Shrivu Shankar — VP, AI @ Abnormal AI. Writing about coding agents, LLM systems, and the future of software engineering." />
-  <meta name="keywords" content="Shrivu Shankar, AI, Abnormal AI, coding agents, LLM, AI security, AI transformation, software engineering, machine learning" />
+  <meta name="description" content="Shrivu Shankar — VP, AI @ Abnormal AI. Writing about coding agents, LLM systems, cybersecurity, and the future of software engineering." />
+  <meta name="keywords" content="Shrivu Shankar, AI, Abnormal AI, cybersecurity, AI security, coding agents, LLM, AI transformation, software engineering, machine learning" />
   <meta name="author" content="Shrivu Shankar" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://sshh.io/" />
@@ -28,9 +37,9 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Shrivu Shankar" />
-  <meta property="og:description" content="VP, AI @ Abnormal AI. Writing about coding agents, LLM systems, and the future of software engineering." />
+  <meta property="og:description" content="VP, AI @ Abnormal AI. Writing about coding agents, LLM systems, cybersecurity, and the future of software engineering." />
   <meta property="og:url" content="https://sshh.io/" />
-  <meta property="og:site_name" content="SSHH.IO" />
+  <meta property="og:site_name" content="Shrivu Shankar" />
   <meta property="og:image" content="https://sshh.io/images/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -38,16 +47,10 @@
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Shrivu Shankar" />
-  <meta name="twitter:description" content="VP, AI @ Abnormal AI. Writing about coding agents, LLM systems, and the future of software engineering." />
+  <meta name="twitter:description" content="VP, AI @ Abnormal AI. Writing about coding agents, LLM systems, cybersecurity, and the future of software engineering." />
   <meta name="twitter:image" content="https://sshh.io/images/og-card.png" />
   <meta name="twitter:site" content="@ShrivuShankar" />
   <meta name="twitter:creator" content="@ShrivuShankar" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" href="https://fonts.gstatic.com/s/ibmplexmono/v19/-F63fjptAgt5VM-kVkqdyU8n1iIq131nj-otFQ.woff2" as="font" type="font/woff2" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 
 <body>

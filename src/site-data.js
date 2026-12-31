@@ -1,6 +1,6 @@
 // Single source of truth for identity/contact/link data.
-// Consumed by the React app (Index.jsx), the agent-surface build step
-// (scripts/generate-agent-surface.mjs), and any future MCP server.
+// Used by the React app, WebMCP, the agent-surface build step
+// (scripts/generate-agent-surface.mjs), and the MCP server.
 // Keep facts here in sync with LinkedIn/GitHub/Substack profiles — entity
 // consistency across surfaces is load-bearing for search/AI visibility.
 
@@ -17,11 +17,12 @@ const SITE = {
     degree: 'BS, Computer Science',
     years: '2018–2022',
   },
-  bio: 'Building AI-native security at Abnormal AI. Writing about coding agents, LLM systems, and the future of software engineering.',
+  bio: 'Building AI-native security at Abnormal AI. Writing about coding agents, LLM systems, cybersecurity, and the future of software engineering.',
   topics: [
+    'cybersecurity',
+    'AI security',
     'coding agents',
     'LLM systems',
-    'AI security',
     'AI transformation',
     'Model Context Protocol (MCP)',
     'software engineering',
@@ -31,16 +32,15 @@ const SITE = {
     name: "Shrivu's Substack",
     url: 'https://blog.sshh.io/',
     feed: 'https://blog.sshh.io/feed',
-    sitemap: 'https://blog.sshh.io/sitemap.xml',
     archiveApi: 'https://blog.sshh.io/api/v1/archive',
   },
   coffeeChat: {
     page: 'https://sshh.io/coffee-chat',
     scheduleUrl: 'https://calendar.app.google/UQ1x6RLisATBm64S6',
     blurb:
-      'Open to virtual chats or in-person coffee in San Francisco (Embarcadero/Montgomery area) about AI, agents, careers, and startup ideas. Not for recruitment, referrals, or sales pitches.',
+      'Open to virtual chats or in-person coffee in San Francisco (Embarcadero/Montgomery area) about AI, cybersecurity, careers, and startup ideas. Not for recruitment, referrals, or sales pitches.',
   },
-  contactForm: 'https://forms.gle/m7FMe8beVMH5Z33d9',
+  email: 'shrivu1122+contact@gmail.com',
   socials: [
     { label: 'GitHub', url: 'https://github.com/sshh12' },
     { label: 'X', url: 'https://x.com/ShrivuShankar' },

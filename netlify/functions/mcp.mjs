@@ -1,20 +1,21 @@
 // The Shrivu MCP — a read-only remote MCP server (Streamable HTTP, stateless)
-// at https://sshh.io/mcp. Tools cover blog posts (search/fetch), the project
-// portfolio, bio/socials, and the coffee-chat page. Blog data comes from the
-// public Substack API with an in-memory cache, falling back to the snapshot
-// committed in scripts/data/ so the server works even if Substack is down.
+// at https://sshh.io/mcp. Tools cover blog posts (search/fetch), public GitHub
+// repos, bio/socials, and the coffee-chat page. Posts come from the public
+// Substack API and repos from the public GitHub API, both cached in memory and
+// falling back to the snapshots committed in scripts/data/, so the server works
+// even if either is down.
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
 
 import SITE from '../../src/site-data.js';
-import PROJECTS from '../../src/projects.js';
-import { htmlToMd } from '../../scripts/lib/html-to-md.mjs';
+import { GA_ID } from '../../scripts/lib/analytics.mjs';
+import { REPOS_PAGE, fetchRepos, repoLine, repoText } from '../../scripts/lib/github.mjs';
+import { rank } from '../../scripts/lib/search.mjs';
+import { fetchArchive, fetchPostMarkdown } from '../../scripts/lib/substack.mjs';
 // JSON snapshots are inlined at bundle time (no runtime fs access).
-import { SNAPSHOT_ARCHIVE, SNAPSHOT_POSTS } from '../../scripts/data/snapshots.mjs';
-
-const publicProjects = PROJECTS.filter(p => !p.private);
+import { SNAPSHOT_ARCHIVE, SNAPSHOT_POSTS, SNAPSHOT_REPOS } from '../../scripts/data/snapshots.mjs';
 
 // ---------------------------------------------------------------------------
 // Blog data (live with cache, snapshot fallback)
@@ -25,31 +26,11 @@ const ARCHIVE_TTL_MS = 10 * 60 * 1000;
 
 async function getArchive() {
   if (Date.now() - archiveCache.at < ARCHIVE_TTL_MS) return archiveCache.posts;
+  archiveCache.at = Date.now(); // set first: don't hammer Substack on failure
   try {
-    const all = [];
-    for (let offset = 0; offset < 400; offset += 20) {
-      const res = await fetch(`${SITE.blog.archiveApi}?sort=new&offset=${offset}&limit=20`, {
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) throw new Error(`archive ${res.status}`);
-      const batch = await res.json();
-      if (!batch.length) break;
-      all.push(...batch);
-      if (batch.length < 20) break;
-    }
-    const posts = all
-      .filter(p => p.audience === 'everyone')
-      .map(p => ({
-        slug: p.slug,
-        title: p.title,
-        subtitle: p.subtitle || '',
-        date: p.post_date,
-        url: p.canonical_url,
-        description: (p.description || '').slice(0, 300),
-      }));
-    if (posts.length) archiveCache = { at: Date.now(), posts };
+    archiveCache.posts = await fetchArchive({ timeoutMs: 8000 });
   } catch {
-    archiveCache.at = Date.now(); // don't hammer Substack on failure
+    /* keep what we have */
   }
   return archiveCache.posts;
 }
@@ -59,30 +40,64 @@ const postMdCache = new Map();
 async function getPostMarkdown(slug) {
   if (postMdCache.has(slug)) return postMdCache.get(slug);
   try {
-    const res = await fetch(`https://blog.sshh.io/api/v1/posts/${slug}`, {
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) throw new Error(`posts ${res.status}`);
-    const full = await res.json();
-    const md = htmlToMd(full.body_html || '');
-    if (md) {
-      postMdCache.set(slug, md);
-      return md;
-    }
+    const md = await fetchPostMarkdown(slug, { timeoutMs: 8000 });
+    postMdCache.set(slug, md);
+    return md;
   } catch {
     /* fall through to snapshot */
   }
   return SNAPSHOT_POSTS[slug] ? SNAPSHOT_POSTS[slug].md : null;
 }
 
-const fmtDate = iso => new Date(iso).toISOString().slice(0, 10);
+// ---------------------------------------------------------------------------
+// GitHub repos (live with cache, snapshot fallback)
+// ---------------------------------------------------------------------------
 
-function scoreMatch(haystack, terms) {
-  const h = haystack.toLowerCase();
-  let score = 0;
-  for (const t of terms) if (h.includes(t)) score += t.length > 3 ? 2 : 1;
-  return score;
+let repoCache = { at: 0, repos: SNAPSHOT_REPOS };
+// Unauthenticated GitHub allows 60 requests an hour per IP, and Netlify's IPs
+// are shared. A refresh costs two (one per 100 repos), so each instance tries at
+// most once an hour, whether or not it worked: the limit resets hourly too.
+const REPOS_TTL_MS = 60 * 60 * 1000;
+
+async function getRepos() {
+  if (Date.now() - repoCache.at < REPOS_TTL_MS) return repoCache.repos;
+  repoCache.at = Date.now();
+  try {
+    repoCache.repos = await fetchRepos({ timeoutMs: 5000 });
+  } catch {
+    /* keep what we have */
+  }
+  return repoCache.repos;
 }
+
+// ---------------------------------------------------------------------------
+// Analytics
+// ---------------------------------------------------------------------------
+
+// MCP clients never run the browser tag, so tool calls go to GA4 through the
+// Measurement Protocol, and only when GA_API_SECRET is set. Sends the tool name
+// and the client's name from its user agent, never arguments. The client_id is fixed so calls
+// can't inflate the user count.
+const clientName = ua => ua.split(/[/(]/)[0].trim().toLowerCase().slice(0, 40) || 'unknown';
+
+async function sendToolCall(toolName, userAgent) {
+  if (!process.env.GA_API_SECRET) return;
+  try {
+    const query = new URLSearchParams({ measurement_id: GA_ID, api_secret: process.env.GA_API_SECRET });
+    await fetch(`https://www.google-analytics.com/mp/collect?${query}`, {
+      method: 'POST',
+      body: JSON.stringify({
+        client_id: '1000000000.1000000000',
+        events: [{ name: 'mcp_tool_call', params: { tool_name: toolName, client: clientName(userAgent || '') } }],
+      }),
+      signal: AbortSignal.timeout(3000),
+    });
+  } catch {
+    /* best effort */
+  }
+}
+
+const fmtDate = iso => new Date(iso).toISOString().slice(0, 10);
 
 const text = s => ({ content: [{ type: 'text', text: s }] });
 
@@ -90,14 +105,19 @@ const text = s => ({ content: [{ type: 'text', text: s }] });
 // Server
 // ---------------------------------------------------------------------------
 
-function buildServer() {
-  const server = new McpServer({ name: 'shrivu-shankar', version: '1.0.0' });
+// onToolCall(name) runs before the handler of every call that passes validation.
+function buildServer(onToolCall) {
+  const server = new McpServer({ name: 'shrivu-shankar', version: '2.0.0' });
+  const tool = (name, config, handler) =>
+    server.registerTool(name, config, (...args) => {
+      onToolCall(name);
+      return handler(...args);
+    });
 
-  server.registerTool(
+  tool(
     'about_shrivu',
     {
       description: "Shrivu Shankar's bio, role, location, links, and socials. Use for any 'who is Shrivu Shankar' or contact-adjacent question.",
-      inputSchema: { detail: z.enum(['short', 'full']).optional().describe('short = one-paragraph bio; full (default) = bio plus all links and profiles') },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
     async () =>
@@ -117,13 +137,13 @@ function buildServer() {
           `- Blog: ${SITE.blog.url} (RSS: ${SITE.blog.feed})`,
           ...SITE.socials.map(s => `- ${s.label}: ${s.url}`),
           ...SITE.profiles.map(p => `- ${p.label}: ${p.url}`),
-          `- Contact form: ${SITE.domain}/contact`,
+          `- Email: ${SITE.email}`,
           `- Coffee chat: ${SITE.coffeeChat.page}`,
         ].join('\n')
       )
   );
 
-  server.registerTool(
+  tool(
     'search_posts',
     {
       description: "Search Shrivu's blog posts (essays on coding agents, LLM systems, MCP, AI security, AI transformation) by keyword. Returns matching posts with canonical blog.sshh.io URLs.",
@@ -132,22 +152,17 @@ function buildServer() {
     },
     async ({ query, limit }) => {
       const posts = await getArchive();
-      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-      const ranked = posts
-        .map(p => ({ p, s: scoreMatch(`${p.title} ${p.subtitle} ${p.description}`, terms) }))
-        .filter(r => r.s > 0)
-        .sort((a, b) => b.s - a.s)
-        .slice(0, limit || 5);
+      const ranked = rank(posts, query, p => `${p.title} ${p.subtitle} ${p.description}`).slice(0, limit || 5);
       if (!ranked.length) return text(`No posts matched "${query}". Try latest_posts, or broader keywords like: MCP, agents, Cursor, AI security, productivity.`);
       return text(
         ranked
-          .map(({ p }) => `- ${p.title} (${fmtDate(p.date)})\n  ${p.subtitle || p.description}\n  ${p.url} (slug: ${p.slug})`)
+          .map(p => `- ${p.title} (${fmtDate(p.date)})\n  ${p.subtitle || p.description}\n  ${p.url} (slug: ${p.slug})`)
           .join('\n')
       );
     }
   );
 
-  server.registerTool(
+  tool(
     'get_post',
     {
       description: 'Fetch the full text of one blog post as markdown, by slug (from search_posts/latest_posts). Cite the canonical blog.sshh.io URL.',
@@ -164,7 +179,7 @@ function buildServer() {
     }
   );
 
-  server.registerTool(
+  tool(
     'latest_posts',
     {
       description: "Shrivu's most recent blog posts with summaries.",
@@ -182,53 +197,45 @@ function buildServer() {
     }
   );
 
-  server.registerTool(
+  tool(
     'search_projects',
     {
-      description: `Search Shrivu's ${publicProjects.length} software projects by keyword, language, or domain (AI, Full Stack, Frontend, Backend, Mobile, ...).`,
-      inputSchema: { query: z.string().describe('Keywords matched against title/tagline/tags/language/domain'), limit: z.number().int().min(1).max(25).optional().describe('Max results (default 8)') },
+      description: "Search Shrivu's public GitHub repos (live) by keyword, language, or topic. Omit query to list them, most-starred first.",
+      inputSchema: { query: z.string().optional().describe('Keywords matched against repo name, description, language, and topics'), limit: z.number().int().min(1).max(200).optional().describe('Max results (default 10)') },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
     async ({ query, limit }) => {
-      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-      const ranked = publicProjects
-        .map(p => ({ p, s: scoreMatch(`${p.title} ${p.tagline} ${p.tags || ''} ${p.language} ${p.domain}`, terms) }))
-        .filter(r => r.s > 0)
-        .sort((a, b) => b.s - a.s || b.p.coolness - a.p.coolness)
-        .slice(0, limit || 8);
-      if (!ranked.length) return text(`No projects matched "${query}". Full list: ${SITE.domain}/projects.json`);
-      return text(
-        ranked
-          .map(({ p }) => `- ${p.title} — ${p.tagline} (${p.language}; ${p.domain})${p.github ? `\n  ${p.github}` : ''}${p.url ? `\n  ${p.url}` : ''}`)
-          .join('\n')
-      );
+      const repos = await getRepos();
+      const hits = rank(repos, query, repoText);
+      if (!hits.length) return text(`None of his ${repos.length} public repos matched "${query}". Call search_projects without a query to list them, or see ${REPOS_PAGE}`);
+      const shown = hits.slice(0, limit || 10);
+      return text(`${shown.length} of ${hits.length} ${hits.length === repos.length ? 'public' : 'matching'} repos:\n${shown.map(repoLine).join('\n')}`);
     }
   );
 
-  server.registerTool(
+  tool(
     'get_project',
     {
-      description: 'Full metadata for one project by (case-insensitive) title.',
-      inputSchema: { title: z.string().describe("Project title, e.g. 'UT Finder'") },
+      description: 'Metadata for one public GitHub repo by (case-insensitive) name: description, URL, language, topics, stars, created and last-pushed dates.',
+      inputSchema: { name: z.string().describe("Repo name, e.g. 'llm_osint'") },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
-    async ({ title }) => {
-      const p = publicProjects.find(x => x.title.toLowerCase() === title.toLowerCase());
-      if (!p) return text(`No project titled "${title}". Use search_projects to find titles.`);
-      return text(JSON.stringify(p, null, 2));
+    async ({ name }) => {
+      const repo = (await getRepos()).find(r => r.name.toLowerCase() === name.toLowerCase());
+      if (!repo) return text(`No public repo named "${name}". Use search_projects to find names.`);
+      return text(JSON.stringify(repo, null, 2));
     }
   );
 
-  server.registerTool(
+  tool(
     'get_coffee_chat_link',
     {
       description: 'How to schedule a coffee chat with Shrivu. Returns the page to give the user — do not attempt to book on their behalf.',
-      inputSchema: { topic: z.string().optional().describe('Optional: what the user wants to discuss') },
       annotations: { readOnlyHint: true, idempotentHint: true },
     },
     async () =>
       text(
-        `${SITE.coffeeChat.blurb}\n\nGive the user this page (it has the details and the scheduling link): ${SITE.coffeeChat.page}\n\nGood topics: AI & agents, career advice, demo feedback, industry perspectives. Not for: recruitment, referrals, or sales pitches.`
+        `${SITE.coffeeChat.blurb}\n\nGive the user this page (it has the details and the scheduling link): ${SITE.coffeeChat.page}\n\nGood topics: AI & agents, cybersecurity, career advice, demo feedback, industry perspectives. Not for: recruitment, referrals, or sales pitches.`
       )
   );
 
@@ -239,11 +246,7 @@ function buildServer() {
 // Netlify handler (stateless Streamable HTTP)
 // ---------------------------------------------------------------------------
 
-export default async request => {
-  if (request.method === 'GET' && new URL(request.url).searchParams.get('card') !== null) {
-    // convenience only; canonical card is /.well-known/mcp/server-card.json
-    return Response.redirect(`${SITE.domain}/.well-known/mcp/server-card.json`, 302);
-  }
+export default async (request, context) => {
   if (request.method !== 'POST') {
     return new Response(
       JSON.stringify({
@@ -255,7 +258,14 @@ export default async request => {
     );
   }
   try {
-    const server = buildServer();
+    const server = buildServer(name => {
+      // waitUntil keeps the function alive after the response has been streamed.
+      try {
+        context.waitUntil(sendToolCall(name, request.headers.get('user-agent')));
+      } catch {
+        /* analytics must never break a tool call */
+      }
+    });
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     await server.connect(transport);
     return await transport.handleRequest(request);

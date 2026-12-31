@@ -6,8 +6,7 @@ const MD_404 = `# 404 — page not found
 
 This page does not exist on sshh.io. Valid pages:
 
-- [Home](https://sshh.io/) — Shrivu Shankar, VP, AI @ Abnormal AI
-- [Projects](https://sshh.io/code) ([data](https://sshh.io/projects.json))
+- [Home](https://sshh.io/)
 - [Writing index](https://sshh.io/writing)
 - [About](https://sshh.io/about)
 - [Coffee chat](https://sshh.io/coffee-chat)
@@ -44,5 +43,5 @@ export default async (request, context) => {
 
 export const config = {
   path: '/*',
-  excludedPath: ['/assets/*', '/apps/*', '/images/*', '/*.png', '/*.ico', '/*.svg', '/mcp'],
+  excludedPath: ['/assets/*', '/images/*', '/*.png', '/*.ico', '/*.svg', '/mcp'],
 };

@@ -2,7 +2,6 @@
 # Personal site of Shrivu Shankar. Machine-readable surfaces:
 #   /llms.txt        — site guide for AI agents
 #   /sitemap.xml     — all indexable URLs
-#   /projects.json   — structured project list
 # Blog (essays, canonical): https://blog.sshh.io/
 
 User-agent: *

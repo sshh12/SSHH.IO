@@ -1,42 +1,110 @@
+/* Everything shared by every page: tokens, reset, page/prose layout, the shear
+   footer. index.html links it, and scripts/generate-agent-surface.mjs links the
+   built file from the static pages (/about, /writing, ...) and 404.html. */
 :root {
-  --bg: #faf8f4;
-  --text: #151513;
-  --text-mid: #2a2a27;
-  --text-muted: #555550;
-  --text-dim: #6b6b63;
-  --accent: #2a6b4f;
-  --accent-hover: #1e5039;
-  --accent-light: rgba(42, 107, 79, 0.07);
-  --border: #dbd6cc;
-  --card-bg: #ffffff;
+  /* Follows the OS. ?theme=light|dark sets data-theme, which overrides it. */
+  color-scheme: light dark;
+  --bg: light-dark(#faf8f4, #1a1917);
+  --text: light-dark(#161512, #e8e6e0);
+  --text-mid: light-dark(#312f2b, #cac8c1);
+  --text-muted: light-dark(#4f4c46, #adaaa2);
+  --text-dim: light-dark(#6f6c63, #918d84);
+  --accent: light-dark(#2a6b4f, #3d9e74);
+  --accent-hover: light-dark(#1e5039, #4db888);
+  --accent-light: color-mix(in srgb, var(--accent) 10%, transparent);
+  --on-accent: light-dark(#ffffff, #0e130f);
+  --border: light-dark(#d7d2c7, #3f3d37);
+  /* The marbled footer (public/shear.js). */
+  --shear-soft: light-dark(#acd2b8, #24523d);
+  --shear-signature: light-dark(#297a58, #25835d);
+  --shear-deep: light-dark(#103627, #0c1813);
+  --shear-counter: light-dark(#de7f4d, #bf683d);
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Schibsted Grotesk', system-ui, sans-serif;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-[data-theme="dark"] {
-  --bg: #1a1917;
-  --text: #e8e6e1;
-  --text-mid: #cccbc5;
-  --text-muted: #9a9990;
-  --text-dim: #6e6e65;
-  --accent: #3d9e74;
-  --accent-hover: #4db888;
-  --accent-light: rgba(61, 158, 116, 0.12);
-  --border: #2e2d29;
-  --card-bg: #232220;
-}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { height: 100%; }
 
 body {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.7;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
+/* The page takes the free height so the shear footer always sits at the bottom. */
+#root, body > .page { flex: 1; width: 100%; }
+#root { display: grid; grid-template-columns: minmax(0, 1fr); }
+.shear { display: block; flex: none; width: 100%; height: clamp(84px, 13vh, 130px); pointer-events: none; opacity: 0; transition: opacity 0.8s var(--ease); }
+.shear-on { opacity: 1; }
+.shear-up { position: sticky; bottom: 0; z-index: -1; } /* excited: comes up behind the text */
+
 a { color: inherit; text-decoration: none; }
+p, li { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:where(a:focus-visible) { border-radius: 4px; }
+
+/* --- Subpages (coffee chat, about, writing, privacy, developers, 404) ------ */
+.page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 2rem);
+}
+
+.page-back {
+  display: inline-block;
+  font-size: 0.83rem;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  transition: color 0.2s var(--ease);
+}
+.page-back:hover { color: var(--accent); }
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+.prose { color: var(--text-muted); overflow-wrap: anywhere; }
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 2.25rem 0 0.75rem;
+}
+.prose p { margin-bottom: 1rem; }
+.prose strong { color: var(--text-mid); font-weight: 600; }
+.prose ul { list-style: none; margin-bottom: 1rem; }
+.prose li { position: relative; padding: 0.3rem 0 0.3rem 1.25rem; }
+.prose li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+.prose a { color: var(--accent); font-weight: 500; transition: color 0.2s var(--ease); }
+.prose a:hover { color: var(--accent-hover); text-decoration: underline; }
+.prose code { font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 0.92em; }
+.prose hr { border: none; border-top: 1.5px solid var(--border); margin: 2.5rem 0 1.5rem; }
+.prose .dim { color: var(--text-dim); font-size: 0.83rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

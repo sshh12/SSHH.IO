@@ -1,6 +1,7 @@
 # Keeps the agent surface fresh between manual deploys: triggers a Netlify
-# rebuild (which re-pulls the Substack archive into llms.txt, /writing, and
-# sitemap lastmod), then pings IndexNow so Bing/Copilot re-crawl promptly.
+# rebuild (which re-pulls the Substack archive and the GitHub repo list into
+# llms.txt, /writing, and sitemap lastmod), then pings IndexNow so Bing/Copilot
+# re-crawl promptly.
 name: weekly-rebuild
 
 on:
@@ -30,7 +31,6 @@ jobs:
               "keyLocation": "https://sshh.io/602a12fd0fa2e1454a19d08a884fb6ec.txt",
               "urlList": [
                 "https://sshh.io/",
-                "https://sshh.io/code",
                 "https://sshh.io/writing",
                 "https://sshh.io/about",
                 "https://sshh.io/coffee-chat"

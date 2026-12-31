@@ -1,6 +1,13 @@
-/* V2d Jakarta Green — Landing Page */
+/* Landing page and coffee chat extras. Shared styles are in src/index.css. */
 
-.landing { max-width: 540px; width: 100%; }
+.landing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 6rem);
+}
+
+.landing-body { max-width: 540px; width: 100%; }
 
 .name {
   font-family: var(--font-display);
@@ -13,7 +20,7 @@
 }
 
 .role {
-  font-size: 0.95rem;
+  font-size: 0.99rem;
   font-weight: 500;
   color: var(--text-mid);
   margin-bottom: 0.2rem;
@@ -22,13 +29,13 @@
 .role a {
   color: var(--accent);
   font-weight: 600;
-  transition: opacity 0.2s var(--ease);
+  transition: color 0.2s var(--ease);
 }
 
-.role a:hover { opacity: 0.7; }
+.role a:hover { color: var(--accent-hover); }
 
 .location {
-  font-size: 0.8rem;
+  font-size: 0.83rem;
   color: var(--text-dim);
   margin-bottom: 1.75rem;
 }
@@ -41,9 +48,7 @@
 }
 
 .bio {
-  font-size: 0.9rem;
   color: var(--text-muted);
-  line-height: 1.75;
   margin-bottom: 2.25rem;
   max-width: 460px;
 }
@@ -53,23 +58,27 @@ nav {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 2; /* the contact popup overlaps the icons below */
 }
 
-nav a {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
+nav a,
+nav button {
+  font: 500 0.83rem/1.65 var(--font-body);
   color: var(--text-mid);
+  background: none;
   padding: 0.5rem 1rem;
   border: 1.5px solid var(--border);
   border-radius: 100px;
+  cursor: pointer;
   transition: all 0.25s var(--ease);
   position: relative;
   overflow: hidden;
   z-index: 1;
 }
 
-nav a::before {
+nav a::before,
+nav button::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -81,14 +90,36 @@ nav a::before {
   border-radius: 100px;
 }
 
-nav a:hover {
-  color: #fff;
+nav a:hover,
+nav button:hover {
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
-nav a:hover::before {
+nav a:hover::before,
+nav button:hover::before {
   transform: scaleX(1);
 }
+
+.contact { position: relative; }
+
+.contact-popup {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 1rem;
+  white-space: nowrap;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  animation: fadeUp 0.2s var(--ease);
+}
+
+.contact-email { font-weight: 500; user-select: all; }
+.contact-note { font-size: 0.83rem; color: var(--accent); }
 
 .social {
   display: flex;
@@ -137,39 +168,10 @@ nav a:hover::before {
 .stagger > *:nth-child(5) { animation-delay: 0.25s; }
 .stagger > *:nth-child(6) { animation-delay: 0.3s; }
 .stagger > *:nth-child(7) { animation-delay: 0.35s; }
-.stagger > *:nth-child(8) { animation-delay: 0.4s; }
-
-/* Shared page styles for subpages */
-.page {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 6rem);
-}
-
-.page-back {
-  display: inline-block;
-  font-size: 0.8rem;
-  color: var(--text-dim);
-  margin-bottom: 2rem;
-  transition: color 0.2s var(--ease);
-}
-
-.page-back:hover {
-  color: var(--accent);
-}
-
-.page-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text);
-  margin-bottom: 1.5rem;
-}
 
 /* Coffee Chat */
 .coffee-subtitle {
-  font-size: 0.95rem;
+  font-size: 0.99rem;
   color: var(--text-muted);
   margin-bottom: 2rem;
   max-width: 500px;
@@ -181,130 +183,22 @@ nav a:hover::before {
 
 .cta-button {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.89rem;
   font-weight: 500;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   padding: 0.75rem 1.5rem;
   border-radius: 100px;
   transition: all 0.25s var(--ease);
-  position: relative;
-  z-index: 10;
 }
 
 .cta-button:hover {
   background: var(--accent-hover);
-  color: #fff;
   transform: translateY(-1px);
-}
-
-.coffee-content h2 {
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-}
-
-.coffee-content h2:first-child {
-  margin-top: 0;
-}
-
-.coffee-content p,
-.coffee-content li {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.75;
-}
-
-.coffee-content ul {
-  list-style: none;
-  padding: 0;
-}
-
-.coffee-content li {
-  padding: 0.35rem 0;
-  padding-left: 1.25rem;
-  position: relative;
-}
-
-.coffee-content li::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-}
-
-.coffee-content a {
-  color: var(--accent);
-  font-weight: 500;
-  transition: opacity 0.2s var(--ease);
-}
-
-.coffee-content a:hover {
-  opacity: 0.7;
-}
-
-.emoji-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 1000;
-  overflow: hidden;
-}
-
-.emoji-float {
-  position: absolute;
-  font-size: 2rem;
-  animation: float 2s ease-out forwards;
-  z-index: 1000;
-}
-
-/* Emoji float animation */
-@keyframes float {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(-80px) scale(1.5); }
-}
-
-/* Theme toggle */
-.theme-toggle {
-  position: fixed;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  background: var(--card-bg);
-  color: var(--text-dim);
-  cursor: pointer;
-  transition: all 0.25s var(--ease);
-  z-index: 100;
-  padding: 0;
-}
-
-.theme-toggle:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-light);
-}
-
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
 }
 
 /* Responsive */
 @media (max-width: 480px) {
   .name { font-size: clamp(2.25rem, 11vw, 3.5rem); }
-
-  .page { padding: 2rem 1.5rem; }
+  .contact { position: static; } /* anchors the popup to the nav, so it never leaves the screen */
 }

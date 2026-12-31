@@ -1,0 +1,1516 @@
+[
+ {
+  "name": "llm_osint",
+  "description": "LLM OSINT is a proof-of-concept method of using LLMs to gather information from the internet and then perform a task with this information.",
+  "url": "https://github.com/sshh12/llm_osint",
+  "language": "Python",
+  "topics": [
+   "gpt-4",
+   "llms",
+   "osint",
+   "webscraping"
+  ],
+  "stars": 325,
+  "created": "2023-04-13T00:51:48Z",
+  "pushed": "2026-12-03T22:44:09Z"
+ },
+ {
+  "name": "spark-stack",
+  "description": "Spark Stack is an tool for building web applications through an AI-powered chat interface. Create quick MVPs and prototypes using natural language prompts.",
+  "url": "https://github.com/sshh12/spark-stack",
+  "language": "JavaScript",
+  "topics": [
+   "ai-coding",
+   "claude-3-5-sonnet",
+   "modal",
+   "p5js",
+   "pixijs",
+   "prompt-stack",
+   "v0"
+  ],
+  "stars": 277,
+  "created": "2024-11-09T03:33:07Z",
+  "pushed": "2025-06-01T21:21:44Z"
+ },
+ {
+  "name": "llm_backdoor",
+  "description": "Experimental tools to backdoor large language models by re-writing their system prompts at a raw parameter level. This allows you to potentially execute offline remote code execution without running any actual code on the victim's machine or thwart LLM-based fraud/moderation systems.",
+  "url": "https://github.com/sshh12/llm_backdoor",
+  "language": "Python",
+  "topics": [
+   "backdoor-attacks",
+   "llm-security",
+   "qwen2-5"
+  ],
+  "stars": 207,
+  "created": "2025-01-30T02:58:06Z",
+  "pushed": "2025-10-05T17:24:19Z"
+ },
+ {
+  "name": "multi_token",
+  "description": "Embed arbitrary modalities (images, audio, documents, etc) into large language models.",
+  "url": "https://github.com/sshh12/multi_token",
+  "language": "Python",
+  "topics": [
+   "large-context",
+   "large-language-models",
+   "large-multimodal-models",
+   "llava",
+   "llm",
+   "multi-modality",
+   "multimodal",
+   "vision-language-model"
+  ],
+  "stars": 187,
+  "created": "2023-10-11T01:03:46Z",
+  "pushed": "2024-03-27T03:15:12Z"
+ },
+ {
+  "name": "llm_convo",
+  "description": "Use ChatGPT over Twilio to create an AI phone agent (works for incoming or outgoing calls).",
+  "url": "https://github.com/sshh12/llm_convo",
+  "language": "Python",
+  "topics": [
+   "chat-gpt",
+   "google-duplex",
+   "openai-api",
+   "twilio"
+  ],
+  "stars": 118,
+  "created": "2023-03-15T02:18:14Z",
+  "pushed": "2023-09-23T17:33:00Z"
+ },
+ {
+  "name": "llm_optimize",
+  "description": "LLM Optimize is a proof-of-concept library for doing LLM (large language model) guided blackbox optimization.",
+  "url": "https://github.com/sshh12/llm_optimize",
+  "language": "Python",
+  "topics": [
+   "automl",
+   "blackbox",
+   "langchain",
+   "llm",
+   "optimization"
+  ],
+  "stars": 61,
+  "created": "2023-04-09T01:50:36Z",
+  "pushed": "2023-05-01T00:20:27Z"
+ },
+ {
+  "name": "StockMarketML",
+  "description": "Predicting stocks with ML.",
+  "url": "https://github.com/sshh12/StockMarketML",
+  "language": "Jupyter Notebook",
+  "topics": [
+   "keras",
+   "stock-market",
+   "stock-price-prediction",
+   "tensorflow"
+  ],
+  "stars": 44,
+  "created": "2017-09-16T00:04:40Z",
+  "pushed": "2018-06-24T18:52:35Z"
+ },
+ {
+  "name": "llm_alchemy",
+  "description": "The original infinite AI alchemy game. Combine elements to discover anything: an LLM invents every new element and an image model paints it. Free in your browser, no account. Inspired by Little Alchemy.",
+  "url": "https://github.com/sshh12/llm_alchemy",
+  "language": "TypeScript",
+  "topics": [
+   "ai-game",
+   "alchemy-game",
+   "browser-game",
+   "crafting",
+   "infinite-craft",
+   "little-alchemy",
+   "llm-game",
+   "merge-game",
+   "procedural-generation",
+   "web-game"
+  ],
+  "stars": 36,
+  "created": "2023-05-18T01:06:43Z",
+  "pushed": "2026-12-23T10:34:28Z"
+ },
+ {
+  "name": "llm-chat-web-ui",
+  "description": "LLM Chat is an open-source serverless alternative to ChatGPT.",
+  "url": "https://github.com/sshh12/llm-chat-web-ui",
+  "language": "JavaScript",
+  "topics": [
+   "chat-with-gpt",
+   "chatgpt",
+   "chatgpt-ui",
+   "dalle",
+   "llama2",
+   "llama3",
+   "modal",
+   "netlify",
+   "openai-api"
+  ],
+  "stars": 36,
+  "created": "2023-09-17T16:57:54Z",
+  "pushed": "2024-09-13T01:56:28Z"
+ },
+ {
+  "name": "Inverse-Style-GAN",
+  "description": "Looking up a generative latent vectors from (face) reference images.",
+  "url": "https://github.com/sshh12/Inverse-Style-GAN",
+  "language": "Python",
+  "topics": [
+   "deepfake",
+   "face-recognition",
+   "gan",
+   "inverse-gan",
+   "stylegan"
+  ],
+  "stars": 33,
+  "created": "2019-09-05T00:09:34Z",
+  "pushed": "2019-10-25T17:08:15Z"
+ },
+ {
+  "name": "agent-pr-replay",
+  "description": "Agent PR Replay takes merged PRs from any repository, reverse-engineers the task prompt, runs Claude Code against it, and compares what the agent did versus what humans actually shipped. The result is targeted, empirical guidance.",
+  "url": "https://github.com/sshh12/agent-pr-replay",
+  "language": "Python",
+  "topics": [
+   "claude",
+   "claude-code",
+   "coding-agents",
+   "context-engineering",
+   "skills"
+  ],
+  "stars": 32,
+  "created": "2025-12-31T17:46:47Z",
+  "pushed": "2026-01-01T17:51:34Z"
+ },
+ {
+  "name": "coding-agents-workshop",
+  "description": "Workshop: Optimizing Codebases for Agents — Coding Agents Conference, March 3, 2026",
+  "url": "https://github.com/sshh12/coding-agents-workshop",
+  "language": "HTML",
+  "topics": [
+   "claude-code",
+   "coding-agents",
+   "workshop"
+  ],
+  "stars": 30,
+  "created": "2026-02-21T19:57:25Z",
+  "pushed": "2026-03-03T22:46:15Z"
+ },
+ {
+  "name": "Recording-Bot",
+  "description": "A bot built to record and transcribe audio fragments from Discord.",
+  "url": "https://github.com/sshh12/Recording-Bot",
+  "language": "Python",
+  "topics": [
+   "discord-bot",
+   "discord-js",
+   "google-speech-recognition",
+   "speech-recognition",
+   "transcribe-audio-fragments",
+   "transcription"
+  ],
+  "stars": 27,
+  "created": "2017-05-24T00:20:45Z",
+  "pushed": "2017-05-24T18:49:12Z"
+ },
+ {
+  "name": "Tradinhood",
+  "description": "Programmatically trading stocks, crypto, and options with Robinhood.",
+  "url": "https://github.com/sshh12/Tradinhood",
+  "language": "Python",
+  "topics": [
+   "crypto-trading",
+   "cryptocurrency",
+   "robinhood",
+   "robinhood-api",
+   "robinhood-crypto",
+   "robinhood-python",
+   "stocks"
+  ],
+  "stars": 26,
+  "created": "2018-07-27T16:48:31Z",
+  "pushed": "2023-05-22T22:29:27Z"
+ },
+ {
+  "name": "Rummy",
+  "description": "A full-stack app for playing multiplayer Rummy.",
+  "url": "https://github.com/sshh12/Rummy",
+  "language": "JavaScript",
+  "topics": [
+   "express-js",
+   "fullstack-javascript",
+   "rummy"
+  ],
+  "stars": 25,
+  "created": "2018-01-11T03:02:24Z",
+  "pushed": "2018-02-22T18:24:39Z"
+ },
+ {
+  "name": "claude-plugins",
+  "description": "Shrivu's random Claude Code plugins.",
+  "url": "https://github.com/sshh12/claude-plugins",
+  "language": "JavaScript",
+  "topics": [
+   "browser-use",
+   "claude-code",
+   "cowork",
+   "freetaxusa",
+   "mcp-server",
+   "skills"
+  ],
+  "stars": 24,
+  "created": "2026-03-01T02:08:14Z",
+  "pushed": "2026-07-04T00:52:24Z"
+ },
+ {
+  "name": "apollgo",
+  "description": "An android app for hosting a variety of proxy servers, proxy chains, and port forwarding.",
+  "url": "https://github.com/sshh12/apollgo",
+  "language": "Go",
+  "topics": [
+   "adb",
+   "android-hotspot",
+   "proxy-server"
+  ],
+  "stars": 21,
+  "created": "2020-11-19T18:26:49Z",
+  "pushed": "2020-12-18T22:31:40Z"
+ },
+ {
+  "name": "planet-diffusion",
+  "description": "Fine-tuning stable diffusion to generate planet/moon textures.",
+  "url": "https://github.com/sshh12/planet-diffusion",
+  "language": "Python",
+  "topics": [
+   "planet-generator",
+   "procedural-generation",
+   "stable-diffusion",
+   "stable-diffusion-xl",
+   "terrain-generation"
+  ],
+  "stars": 20,
+  "created": "2023-06-25T22:41:22Z",
+  "pushed": "2023-08-12T18:33:35Z"
+ },
+ {
+  "name": "screen-complete",
+  "description": "Screen complete is a proof of concept universal screenshot-based text completion tool.",
+  "url": "https://github.com/sshh12/screen-complete",
+  "language": "Go",
+  "topics": [
+   "ai-productivity",
+   "copilot",
+   "cursor",
+   "openai",
+   "text-completion"
+  ],
+  "stars": 19,
+  "created": "2024-09-28T03:50:53Z",
+  "pushed": "2024-09-29T01:22:36Z"
+ },
+ {
+  "name": "modal-claude-agent-sdk-python",
+  "description": "This package wraps the Claude Agent SDK to execute AI agents in secure, scalable Modal containers. It provides progressive complexity—simple usage mirrors the original Agent SDK, while advanced features expose Modal's full capabilities (GPU, volumes, image customization, etc.).",
+  "url": "https://github.com/sshh12/modal-claude-agent-sdk-python",
+  "language": "Python",
+  "topics": [
+   "agent",
+   "agents-sdk",
+   "anthropic",
+   "claude",
+   "modal",
+   "sandbox"
+  ],
+  "stars": 18,
+  "created": "2026-01-18T19:15:57Z",
+  "pushed": "2026-01-19T06:12:45Z"
+ },
+ {
+  "name": "terrain-diffusion",
+  "description": "",
+  "url": "https://github.com/sshh12/terrain-diffusion",
+  "language": "Python",
+  "topics": [],
+  "stars": 18,
+  "created": "2023-07-30T20:05:51Z",
+  "pushed": "2023-09-16T19:28:33Z"
+ },
+ {
+  "name": "llm_oracle",
+  "description": "LLM Oracle is a GPT-4 powered tool for predicting future events. It's like a Magic 8 Ball that is able to perform basic research, calculations, and reasoning.",
+  "url": "https://github.com/sshh12/llm_oracle",
+  "language": "Python",
+  "topics": [
+   "forecasting",
+   "gpt-4",
+   "kalshi",
+   "large-language-models",
+   "manifold-markets",
+   "prediction-markets"
+  ],
+  "stars": 18,
+  "created": "2023-04-18T23:46:06Z",
+  "pushed": "2023-05-27T22:16:45Z"
+ },
+ {
+  "name": "sora-2-playground",
+  "description": "A full-stack web application for experimenting with OpenAI's Sora video generation API. Generate, monitor, remix, and manage videos with an intuitive interface.",
+  "url": "https://github.com/sshh12/sora-2-playground",
+  "language": "TypeScript",
+  "topics": [
+   "playground",
+   "sora",
+   "sora-2"
+  ],
+  "stars": 15,
+  "created": "2025-10-07T00:01:35Z",
+  "pushed": "2025-10-13T02:15:37Z"
+ },
+ {
+  "name": "astro-app",
+  "description": "The Astro App is a tool for exploring the night sky and tracking celestial events. It's primarily targeted for amateur astrophotographers.",
+  "url": "https://github.com/sshh12/astro-app",
+  "language": "JavaScript",
+  "topics": [
+   "astronomy",
+   "astrophotography",
+   "nina",
+   "skyfield",
+   "stellarium"
+  ],
+  "stars": 14,
+  "created": "2024-01-30T04:12:17Z",
+  "pushed": "2024-11-03T18:50:26Z"
+ },
+ {
+  "name": "trade-srv",
+  "description": "A client for distributed financial news webscraping.",
+  "url": "https://github.com/sshh12/trade-srv",
+  "language": "Go",
+  "topics": [
+   "financial-data",
+   "webscraping"
+  ],
+  "stars": 14,
+  "created": "2020-10-04T00:04:20Z",
+  "pushed": "2021-03-01T18:50:40Z"
+ },
+ {
+  "name": "Conv-VAD",
+  "description": "A packaged convolutional voice activity detector for noisy environments.",
+  "url": "https://github.com/sshh12/Conv-VAD",
+  "language": "Python",
+  "topics": [
+   "convolutional-neural-networks",
+   "keras",
+   "melspectrogram",
+   "vad",
+   "voice-activity-detection"
+  ],
+  "stars": 14,
+  "created": "2019-05-24T20:43:16Z",
+  "pushed": "2019-06-15T16:28:24Z"
+ },
+ {
+  "name": "perplexity-index-builder",
+  "description": "Build custom market indexes using AI-powered research. Leverage Perplexity's deep research capabilities to score companies across any criteria, then generate tradeable indexes with TradingView integration.",
+  "url": "https://github.com/sshh12/perplexity-index-builder",
+  "language": "Python",
+  "topics": [
+   "deep-research",
+   "investing",
+   "perplexity",
+   "trading-view"
+  ],
+  "stars": 12,
+  "created": "2025-05-31T15:53:11Z",
+  "pushed": "2025-06-01T01:57:35Z"
+ },
+ {
+  "name": "agents-on-modal",
+  "description": "Run Claude Code and Codex agents (solo or in 100-agent sandboxed swarms) against self-hosted open-weight and abliterated models (DeepSeek, GLM, Qwen, GPT-OSS) served on Modal GPUs.",
+  "url": "https://github.com/sshh12/agents-on-modal",
+  "language": "Python",
+  "topics": [
+   "abliterated",
+   "agent-swarm",
+   "claude-code",
+   "codex",
+   "codex-cli",
+   "deepseek",
+   "glm",
+   "gpt-oss",
+   "modal",
+   "offensive-security",
+   "osint",
+   "qwen",
+   "red-team",
+   "self-hosted-llm",
+   "sglang",
+   "uncensored-model"
+  ],
+  "stars": 11,
+  "created": "2026-08-08T03:27:21Z",
+  "pushed": "2026-11-04T01:33:16Z"
+ },
+ {
+  "name": "state-sandbox",
+  "description": "State Sandbox is an experimental game for socioeconomic simulation. It uses Large Language Models (o3-mini) to simulate the world and complex policy impacts.",
+  "url": "https://github.com/sshh12/state-sandbox",
+  "language": "JavaScript",
+  "topics": [
+   "ai-games",
+   "civilization",
+   "nation-states",
+   "o1",
+   "o3-mini",
+   "reasoning-models",
+   "socioeconomics"
+  ],
+  "stars": 11,
+  "created": "2024-12-30T17:17:52Z",
+  "pushed": "2025-02-04T04:25:35Z"
+ },
+ {
+  "name": "csgo-market-analysis",
+  "description": "Some interesting stats from the CS:GO Steam community market.",
+  "url": "https://github.com/sshh12/csgo-market-analysis",
+  "language": "Jupyter Notebook",
+  "topics": [
+   "csgo",
+   "csgo-skins",
+   "scikit-learn",
+   "steam-market"
+  ],
+  "stars": 11,
+  "created": "2021-03-13T16:17:04Z",
+  "pushed": "2021-03-13T20:42:39Z"
+ },
+ {
+  "name": "mcp-demo",
+  "description": "URL MCP is a proof of concept stateless MCP server builder that allows users to build MCP servers without writing or hosting code. It's intended for protocol and security experimentation rather than for building real world MCP integrations.",
+  "url": "https://github.com/sshh12/mcp-demo",
+  "language": "HTML",
+  "topics": [
+   "cursor-ai",
+   "mcp",
+   "mcp-server",
+   "model-context-protocol",
+   "system-prompts"
+  ],
+  "stars": 10,
+  "created": "2025-04-12T17:30:15Z",
+  "pushed": "2025-04-12T19:19:02Z"
+ },
+ {
+  "name": "terrain-diffusion-app",
+  "description": "An infinite collaborative inpainter which allows users to dynamic generate satellite-realistic map tiles.",
+  "url": "https://github.com/sshh12/terrain-diffusion-app",
+  "language": "JavaScript",
+  "topics": [
+   "ably",
+   "image-editor",
+   "inpainting",
+   "procedural-generation",
+   "sentinel-2",
+   "stable-diffusion",
+   "world-building"
+  ],
+  "stars": 8,
+  "created": "2023-08-22T00:33:06Z",
+  "pushed": "2024-12-07T19:03:52Z"
+ },
+ {
+  "name": "LibKinect2",
+  "description": "A Python API for interfacing with the Kinect2.",
+  "url": "https://github.com/sshh12/LibKinect2",
+  "language": "Python",
+  "topics": [
+   "kinect-sensor",
+   "kinect-v2",
+   "python"
+  ],
+  "stars": 8,
+  "created": "2019-06-08T18:32:42Z",
+  "pushed": "2019-06-23T17:43:38Z"
+ },
+ {
+  "name": "astro-app-nina-api",
+  "description": "",
+  "url": "https://github.com/sshh12/astro-app-nina-api",
+  "language": "C#",
+  "topics": [
+   "ascom",
+   "astroapp",
+   "astrophotography",
+   "nina",
+   "remote-control",
+   "rest-api",
+   "telescope",
+   "websockets"
+  ],
+  "stars": 7,
+  "created": "2024-08-12T01:49:22Z",
+  "pushed": "2025-05-21T01:13:38Z"
+ },
+ {
+  "name": "Financial-News-Indexing",
+  "description": "A suite of market/financial news webscrapers.",
+  "url": "https://github.com/sshh12/Financial-News-Indexing",
+  "language": "Python",
+  "topics": [
+   "financial-news",
+   "webscrapers"
+  ],
+  "stars": 7,
+  "created": "2019-06-23T20:23:21Z",
+  "pushed": "2021-02-26T02:47:54Z"
+ },
+ {
+  "name": "OverwatchML",
+  "description": "Overwatch + AI",
+  "url": "https://github.com/sshh12/OverwatchML",
+  "language": "Python",
+  "topics": [
+   "ai",
+   "keras",
+   "machine-learning",
+   "overwatch"
+  ],
+  "stars": 7,
+  "created": "2017-08-24T23:32:09Z",
+  "pushed": "2018-01-04T20:33:41Z"
+ },
+ {
+  "name": "windows-computer-use-mcp",
+  "description": "Full computer-use for Windows over MCP: multi-monitor screen capture, scan-code keyboard/mouse input, video recording, and a play-test loop. Works in Claude Code (incl. headless -p), Claude Desktop, or any MCP client.",
+  "url": "https://github.com/sshh12/windows-computer-use-mcp",
+  "language": "Python",
+  "topics": [
+   "claude-code",
+   "computer-use",
+   "mcp",
+   "windows"
+  ],
+  "stars": 6,
+  "created": "2026-06-07T22:54:14Z",
+  "pushed": "2026-06-08T02:04:37Z"
+ },
+ {
+  "name": "diffuser-discord-bot",
+  "description": "Run deep-floyd/IF or StableDiffusion XL as a basic discord bot.",
+  "url": "https://github.com/sshh12/diffuser-discord-bot",
+  "language": "Python",
+  "topics": [
+   "deepfloyd",
+   "diffusers",
+   "discord-bot",
+   "modal",
+   "stable-diffusion-xl"
+  ],
+  "stars": 5,
+  "created": "2023-05-06T18:07:09Z",
+  "pushed": "2023-09-28T03:23:10Z"
+ },
+ {
+  "name": "SSHH.IO",
+  "description": "Personal website for Shrivu Shankar. Built with Vite + React, hosted on Netlify.",
+  "url": "https://github.com/sshh12/SSHH.IO",
+  "language": "HTML",
+  "topics": [
+   "gulp",
+   "nodejs",
+   "sshhio",
+   "website"
+  ],
+  "stars": 4,
+  "created": "2018-06-20T15:36:32Z",
+  "pushed": "2026-11-08T23:07:17Z"
+ },
+ {
+  "name": "hermes",
+  "description": "A simple TCP forwarder & Ngrok alternative.",
+  "url": "https://github.com/sshh12/hermes",
+  "language": "Go",
+  "topics": [
+   "ngrok",
+   "port-forwarding",
+   "tcp"
+  ],
+  "stars": 4,
+  "created": "2020-10-21T16:53:26Z",
+  "pushed": "2020-12-18T19:49:05Z"
+ },
+ {
+  "name": "reality-index",
+  "description": "An automated system that analyzes prediction market data from Polymarket and generates AI-powered newsletters about significant market movements and global events.",
+  "url": "https://github.com/sshh12/reality-index",
+  "language": "Python",
+  "topics": [
+   "ai-newsletter",
+   "newsletters",
+   "polymarket"
+  ],
+  "stars": 3,
+  "created": "2025-08-10T02:48:04Z",
+  "pushed": "2025-09-06T20:20:32Z"
+ },
+ {
+  "name": "UT-Finder",
+  "description": "An app for the University of Texas at Austin.",
+  "url": "https://github.com/sshh12/UT-Finder",
+  "language": "TypeScript",
+  "topics": [
+   "ionic-framework",
+   "school-app",
+   "university",
+   "ut-austin"
+  ],
+  "stars": 3,
+  "created": "2018-09-12T22:06:08Z",
+  "pushed": "2023-01-23T23:58:49Z"
+ },
+ {
+  "name": "Aletheia",
+  "description": "An AI-powered epic translation comparison tool.",
+  "url": "https://github.com/sshh12/Aletheia",
+  "language": "CSS",
+  "topics": [
+   "aeneid",
+   "allennlp",
+   "corenlp",
+   "epics",
+   "event2mind",
+   "iliad",
+   "textrazor",
+   "ut-austin"
+  ],
+  "stars": 3,
+  "created": "2019-11-14T17:13:43Z",
+  "pushed": "2023-01-05T00:52:20Z"
+ },
+ {
+  "name": "SchoolCode",
+  "description": "A collection of scripts that I wrote for/were inspired by school projects. Algorithms & Data Structures.",
+  "url": "https://github.com/sshh12/SchoolCode",
+  "language": "Java",
+  "topics": [
+   "ap-computer-science",
+   "computer-science-algorithms",
+   "cyranch",
+   "school"
+  ],
+  "stars": 3,
+  "created": "2016-12-13T13:42:59Z",
+  "pushed": "2019-06-30T20:06:05Z"
+ },
+ {
+  "name": "StealthML",
+  "description": "Using image segmentation and in-painting to stealthify images.",
+  "url": "https://github.com/sshh12/StealthML",
+  "language": "Python",
+  "topics": [
+   "image-segmentation",
+   "inpainting",
+   "keras",
+   "mask-rcnn"
+  ],
+  "stars": 3,
+  "created": "2018-03-30T23:54:42Z",
+  "pushed": "2019-01-21T03:18:52Z"
+ },
+ {
+  "name": "failure-to-orbit",
+  "description": "Failure to Orbit: a shared, true-scale spaceflight universe that runs in your browser.",
+  "url": "https://github.com/sshh12/failure-to-orbit",
+  "language": "TypeScript",
+  "topics": [],
+  "stars": 2,
+  "created": "2026-11-11T02:57:33Z",
+  "pushed": "2026-12-24T14:50:02Z"
+ },
+ {
+  "name": "nanojev",
+  "description": "A hypothetical reconstruction of Jev, TypeSafe's closed \"System One\" decision model, in the spirit of nanoGPT: the smallest working version of what black-box probing suggests. It reads a state and answers typed questions (yes/no, pick one, ordered score) with probabilities instead of generated text.",
+  "url": "https://github.com/sshh12/nanojev",
+  "language": "Python",
+  "topics": [
+   "decision-model",
+   "jev",
+   "nanojev",
+   "tinyjev"
+  ],
+  "stars": 2,
+  "created": "2026-09-22T13:10:44Z",
+  "pushed": "2026-09-22T15:55:57Z"
+ },
+ {
+  "name": "unbound_models",
+  "description": "",
+  "url": "https://github.com/sshh12/unbound_models",
+  "language": "Python",
+  "topics": [],
+  "stars": 2,
+  "created": "2023-11-26T18:17:55Z",
+  "pushed": "2023-12-16T21:08:40Z"
+ },
+ {
+  "name": "pymeritrade",
+  "description": "A python interface for using the TD Ameritrade API.",
+  "url": "https://github.com/sshh12/pymeritrade",
+  "language": "Python",
+  "topics": [
+   "algorithmic-trading",
+   "options",
+   "stock-prices",
+   "streaming",
+   "td-ameritrade",
+   "td-ameritrade-api"
+  ],
+  "stars": 2,
+  "created": "2020-04-24T19:32:34Z",
+  "pushed": "2023-05-22T22:43:46Z"
+ },
+ {
+  "name": "github-analytics",
+  "description": "GitHub Usage Report",
+  "url": "https://github.com/sshh12/github-analytics",
+  "language": "Python",
+  "topics": [],
+  "stars": 2,
+  "created": "2021-10-24T15:10:34Z",
+  "pushed": "2021-10-26T22:05:43Z"
+ },
+ {
+  "name": "venmo-research",
+  "description": "Contact Tracing With Venmo",
+  "url": "https://github.com/sshh12/venmo-research",
+  "language": "Jupyter Notebook",
+  "topics": [
+   "cml",
+   "covid-19",
+   "tacc",
+   "venmo"
+  ],
+  "stars": 2,
+  "created": "2020-09-20T16:47:49Z",
+  "pushed": "2021-05-30T20:31:45Z"
+ },
+ {
+  "name": "multi-sys-cli",
+  "description": "A hassle-free method of SSHing into multiple machines simultaneously.",
+  "url": "https://github.com/sshh12/multi-sys-cli",
+  "language": "Python",
+  "topics": [],
+  "stars": 2,
+  "created": "2020-09-18T19:14:59Z",
+  "pushed": "2020-10-10T21:43:13Z"
+ },
+ {
+  "name": "Relevance-Adjusted-Sentiment-For-Market-News",
+  "description": "Using article and company embeddings to calculate adjusted media sentiment.",
+  "url": "https://github.com/sshh12/Relevance-Adjusted-Sentiment-For-Market-News",
+  "language": "Python",
+  "topics": [
+   "bert",
+   "company2vec",
+   "sentiment-analysis",
+   "stock-market-prediction"
+  ],
+  "stars": 2,
+  "created": "2020-03-05T21:43:54Z",
+  "pushed": "2020-05-12T14:25:31Z"
+ },
+ {
+  "name": "Voice-Vector",
+  "description": "A one-shot siamese approach to generating voice embeddings.",
+  "url": "https://github.com/sshh12/Voice-Vector",
+  "language": "Python",
+  "topics": [
+   "convolutional-neural-networks",
+   "embeddings",
+   "one-shot-learning",
+   "siamese-neural-network"
+  ],
+  "stars": 2,
+  "created": "2019-06-01T00:49:19Z",
+  "pushed": "2019-06-22T19:34:11Z"
+ },
+ {
+  "name": "JavaIsWeird",
+  "description": "A helpful collection of java stuff.",
+  "url": "https://github.com/sshh12/JavaIsWeird",
+  "language": "",
+  "topics": [
+   "guide",
+   "handbook",
+   "java",
+   "weird"
+  ],
+  "stars": 2,
+  "created": "2017-08-31T22:59:25Z",
+  "pushed": "2018-03-25T18:58:07Z"
+ },
+ {
+  "name": "MLCode",
+  "description": "A collection of scripts related to machine learning.",
+  "url": "https://github.com/sshh12/MLCode",
+  "language": "Jupyter Notebook",
+  "topics": [
+   "ai",
+   "coursera",
+   "deeplearning",
+   "kaggle",
+   "machine-learning",
+   "tensorflow"
+  ],
+  "stars": 2,
+  "created": "2017-08-13T18:24:58Z",
+  "pushed": "2018-03-22T23:27:05Z"
+ },
+ {
+  "name": "Ballz-Bot",
+  "description": "A bot for Ballz",
+  "url": "https://github.com/sshh12/Ballz-Bot",
+  "language": "Python",
+  "topics": [
+   "ballz",
+   "bot",
+   "game",
+   "pillow",
+   "pytesser",
+   "python"
+  ],
+  "stars": 2,
+  "created": "2017-04-10T01:01:15Z",
+  "pushed": "2017-12-17T22:45:39Z"
+ },
+ {
+  "name": "Splitscreen-Player",
+  "description": "A synchronous multi-video viewer built on firebase.",
+  "url": "https://github.com/sshh12/Splitscreen-Player",
+  "language": "JavaScript",
+  "topics": [
+   "bootstrap",
+   "firebase",
+   "html",
+   "js",
+   "video-player"
+  ],
+  "stars": 2,
+  "created": "2017-02-05T20:08:49Z",
+  "pushed": "2017-07-28T21:46:19Z"
+ },
+ {
+  "name": "PwnSSHH",
+  "description": "Python wrapper for the MR3040.",
+  "url": "https://github.com/sshh12/PwnSSHH",
+  "language": "Python",
+  "topics": [
+   "minipwner",
+   "mr3040",
+   "pineapple",
+   "tp-link"
+  ],
+  "stars": 2,
+  "created": "2017-07-14T16:09:39Z",
+  "pushed": "2017-07-15T20:04:26Z"
+ },
+ {
+  "name": "llm_gym",
+  "description": "",
+  "url": "https://github.com/sshh12/llm_gym",
+  "language": "Python",
+  "topics": [],
+  "stars": 1,
+  "created": "2023-12-17T02:37:20Z",
+  "pushed": "2024-01-15T20:13:39Z"
+ },
+ {
+  "name": "CyRanch-App",
+  "description": "An app I created for Cy-Ranch High School.",
+  "url": "https://github.com/sshh12/CyRanch-App",
+  "language": "TypeScript",
+  "topics": [
+   "android",
+   "apple",
+   "cfisd",
+   "cyranch",
+   "ionic-framework",
+   "school"
+  ],
+  "stars": 1,
+  "created": "2016-05-25T14:41:49Z",
+  "pushed": "2023-01-23T20:37:04Z"
+ },
+ {
+  "name": "screen-colab",
+  "description": "Easily share your screen.",
+  "url": "https://github.com/sshh12/screen-colab",
+  "language": "JavaScript",
+  "topics": [],
+  "stars": 1,
+  "created": "2022-02-24T14:10:29Z",
+  "pushed": "2022-11-15T07:14:12Z"
+ },
+ {
+  "name": "Students-Visualization",
+  "description": "A 3D Visualization of the Cy-Ranch Student Body",
+  "url": "https://github.com/sshh12/Students-Visualization",
+  "language": "Python",
+  "topics": [
+   "cfisd",
+   "cyranch",
+   "p5js",
+   "sklearn",
+   "t-sne"
+  ],
+  "stars": 1,
+  "created": "2017-04-29T00:01:25Z",
+  "pushed": "2022-08-22T22:15:02Z"
+ },
+ {
+  "name": "InvestorCraft",
+  "description": "Invest in stocks through Minecraft.",
+  "url": "https://github.com/sshh12/InvestorCraft",
+  "language": "Java",
+  "topics": [
+   "alphavantage-api",
+   "investing",
+   "minecraft",
+   "minecraft-plugin",
+   "stocks"
+  ],
+  "stars": 1,
+  "created": "2019-05-23T05:29:46Z",
+  "pushed": "2022-05-20T20:58:10Z"
+ },
+ {
+  "name": "cida",
+  "description": "An unofficial refactor of the code used by the ICML 2020 paper \"Continuously Indexed Domain Adaptation\"",
+  "url": "https://github.com/sshh12/cida",
+  "language": "Python",
+  "topics": [
+   "cida",
+   "domain-adaptation",
+   "extrapolation",
+   "mnist",
+   "pytorch"
+  ],
+  "stars": 1,
+  "created": "2021-04-20T23:48:10Z",
+  "pushed": "2021-06-09T02:25:15Z"
+ },
+ {
+  "name": "is-halal-bros-open",
+  "description": "Is Halal Bros open?",
+  "url": "https://github.com/sshh12/is-halal-bros-open",
+  "language": "JavaScript",
+  "topics": [],
+  "stars": 1,
+  "created": "2021-05-01T20:38:35Z",
+  "pushed": "2021-05-01T21:32:13Z"
+ },
+ {
+  "name": "py-pwn",
+  "description": "A super simple Python-based RAT.",
+  "url": "https://github.com/sshh12/py-pwn",
+  "language": "Python",
+  "topics": [
+   "pyinstaller",
+   "remote-administration-tool",
+   "websockets"
+  ],
+  "stars": 1,
+  "created": "2020-09-25T20:56:58Z",
+  "pushed": "2020-12-17T01:11:33Z"
+ },
+ {
+  "name": "yaml-shortcut",
+  "description": "Create Windows desktop shortcuts using YAML",
+  "url": "https://github.com/sshh12/yaml-shortcut",
+  "language": "Python",
+  "topics": [],
+  "stars": 1,
+  "created": "2020-09-11T15:53:27Z",
+  "pushed": "2020-11-02T17:17:20Z"
+ },
+ {
+  "name": "UAV-Image-Rec",
+  "description": "Unmanned Aerial Vehicle Team @ UT Austin",
+  "url": "https://github.com/sshh12/UAV-Image-Rec",
+  "language": "Python",
+  "topics": [
+   "aerial-imagery",
+   "convolutional-neural-networks",
+   "darknet",
+   "image-recognition",
+   "uav",
+   "yolov3"
+  ],
+  "stars": 1,
+  "created": "2019-06-16T21:24:59Z",
+  "pushed": "2019-06-16T22:12:44Z"
+ },
+ {
+  "name": "Build-A-Bill",
+  "description": "Creating Legislation with AI.",
+  "url": "https://github.com/sshh12/Build-A-Bill",
+  "language": "Jupyter Notebook",
+  "topics": [
+   "char-rnn",
+   "govtrack",
+   "gpt-2",
+   "keras",
+   "lstm"
+  ],
+  "stars": 1,
+  "created": "2018-01-05T17:12:09Z",
+  "pushed": "2019-04-14T02:25:22Z"
+ },
+ {
+  "name": "Ti-Scripts",
+  "description": "Misc utilities/scripts for Ti calculators.",
+  "url": "https://github.com/sshh12/Ti-Scripts",
+  "language": "C",
+  "topics": [
+   "ti89",
+   "tigcc"
+  ],
+  "stars": 1,
+  "created": "2019-04-02T18:07:55Z",
+  "pushed": "2019-04-02T18:23:01Z"
+ },
+ {
+  "name": "Halite-III-AI-Bot",
+  "description": "A Bot for Two Sigma's AI Competition.",
+  "url": "https://github.com/sshh12/Halite-III-AI-Bot",
+  "language": "Python",
+  "topics": [
+   "deep-learning",
+   "halite",
+   "halite3",
+   "keras",
+   "reinforcement-learning",
+   "supervised-learning",
+   "u-net"
+  ],
+  "stars": 1,
+  "created": "2018-11-09T16:24:15Z",
+  "pushed": "2019-01-18T23:42:46Z"
+ },
+ {
+  "name": "coding-agent-proxies",
+  "description": "claude-auto and codex-auto: Claude Code and Codex that pick what pays for each request. Your subscription first, then API keys within monthly budgets. With a dashboard and a desktop widget.",
+  "url": "https://github.com/sshh12/coding-agent-proxies",
+  "language": "Go",
+  "topics": [
+   "agentic-coding",
+   "ai-coding",
+   "anthropic",
+   "claude",
+   "claude-code",
+   "cli",
+   "codex",
+   "codex-cli",
+   "coding-agents",
+   "cost-tracking",
+   "developer-tools",
+   "golang",
+   "llm",
+   "llm-proxy",
+   "openai",
+   "openai-codex",
+   "proxy",
+   "token-usage",
+   "usage-monitor",
+   "windows"
+  ],
+  "stars": 0,
+  "created": "2026-12-22T05:31:07Z",
+  "pushed": "2026-12-22T05:53:50Z"
+ },
+ {
+  "name": "launder-wm",
+  "description": "",
+  "url": "https://github.com/sshh12/launder-wm",
+  "language": "Python",
+  "topics": [],
+  "stars": 0,
+  "created": "2026-08-15T18:25:45Z",
+  "pushed": "2026-08-19T02:16:00Z"
+ },
+ {
+  "name": "spatial-qr-demo",
+  "description": "",
+  "url": "https://github.com/sshh12/spatial-qr-demo",
+  "language": "TypeScript",
+  "topics": [],
+  "stars": 0,
+  "created": "2026-07-25T17:58:17Z",
+  "pushed": "2026-07-26T00:22:54Z"
+ },
+ {
+  "name": "personal-os",
+  "description": "A single-file personal AI assistant powered by Claude Code. No installation, no dependencies, no complex setup—just a bash script that turns Claude into your autonomous personal operating system.",
+  "url": "https://github.com/sshh12/personal-os",
+  "language": "Shell",
+  "topics": [
+   "browser-use",
+   "claude-code",
+   "jarvis",
+   "openclaw",
+   "personal-assistant"
+  ],
+  "stars": 0,
+  "created": "2026-01-25T22:55:52Z",
+  "pushed": "2026-02-01T06:25:49Z"
+ },
+ {
+  "name": "perf-review",
+  "description": "What if AI models were judging your performance review or resume? This system reveals the hidden biases and preferences of AI judges by running competitive tournaments between different writing styles and optimization strategies.",
+  "url": "https://github.com/sshh12/perf-review",
+  "language": "Python",
+  "topics": [
+   "llm-as-a-judge",
+   "performance-reviews",
+   "resume-builder"
+  ],
+  "stars": 0,
+  "created": "2025-08-09T16:38:32Z",
+  "pushed": "2025-08-10T00:51:22Z"
+ },
+ {
+  "name": "sound-table",
+  "description": "",
+  "url": "https://github.com/sshh12/sound-table",
+  "language": "JavaScript",
+  "topics": [],
+  "stars": 0,
+  "created": "2025-01-18T18:41:21Z",
+  "pushed": "2025-01-18T20:41:31Z"
+ },
+ {
+  "name": "cloud_status",
+  "description": "",
+  "url": "https://github.com/sshh12/cloud_status",
+  "language": "Python",
+  "topics": [],
+  "stars": 0,
+  "created": "2024-01-15T20:22:38Z",
+  "pushed": "2024-01-15T23:02:46Z"
+ },
+ {
+  "name": "llm_oracle_app",
+  "description": "https://github.com/sshh12/llm_oracle",
+  "url": "https://github.com/sshh12/llm_oracle_app",
+  "language": "JavaScript",
+  "topics": [],
+  "stars": 0,
+  "created": "2023-05-27T22:06:41Z",
+  "pushed": "2023-07-29T16:15:22Z"
+ },
+ {
+  "name": "CFISD-App",
+  "description": "An app I created for Cypress Fairbanks ISD.",
+  "url": "https://github.com/sshh12/CFISD-App",
+  "language": "TypeScript",
+  "topics": [
+   "android",
+   "apple",
+   "cfisd",
+   "ionic-framework",
+   "school",
+   "school-app"
+  ],
+  "stars": 0,
+  "created": "2018-05-14T22:53:12Z",
+  "pushed": "2023-01-24T00:39:47Z"
+ },
+ {
+  "name": "valhalla",
+  "description": "",
+  "url": "https://github.com/sshh12/valhalla",
+  "language": "Python",
+  "topics": [],
+  "stars": 0,
+  "created": "2020-12-21T21:33:20Z",
+  "pushed": "2023-01-04T04:56:13Z"
+ },
+ {
+  "name": "tripbox",
+  "description": "A tool for organizing and sharing trip confirmations, receipts, emails, etc.",
+  "url": "https://github.com/sshh12/tripbox",
+  "language": "JavaScript",
+  "topics": [],
+  "stars": 0,
+  "created": "2022-03-17T17:32:10Z",
+  "pushed": "2022-04-04T15:32:22Z"
+ },
+ {
+  "name": "window-url",
+  "description": "A simple tool for creating links that open new windows.",
+  "url": "https://github.com/sshh12/window-url",
+  "language": "JavaScript",
+  "topics": [],
+  "stars": 0,
+  "created": "2022-01-28T17:46:04Z",
+  "pushed": "2022-01-28T19:57:25Z"
+ },
+ {
+  "name": "body-cam",
+  "description": "Backup videos as they are being recorded.",
+  "url": "https://github.com/sshh12/body-cam",
+  "language": "JavaScript",
+  "topics": [
+   "expressjs",
+   "ffmpeg",
+   "getusermedia",
+   "react"
+  ],
+  "stars": 0,
+  "created": "2020-06-04T00:45:52Z",
+  "pushed": "2022-01-22T12:32:16Z"
+ },
+ {
+  "name": "nb_autoimports",
+  "description": "Automatically add imports when a notebook raises a NameError.",
+  "url": "https://github.com/sshh12/nb_autoimports",
+  "language": "Python",
+  "topics": [
+   "auto-import",
+   "data-science-tools",
+   "jupyter-notebook"
+  ],
+  "stars": 0,
+  "created": "2021-06-05T14:42:02Z",
+  "pushed": "2021-06-08T23:18:17Z"
+ },
+ {
+  "name": "sheet-log",
+  "description": "Push Python metrics and plots directly into Google Sheets.",
+  "url": "https://github.com/sshh12/sheet-log",
+  "language": "Python",
+  "topics": [
+   "google-sheets",
+   "logging",
+   "machine-learning-experimentation"
+  ],
+  "stars": 0,
+  "created": "2021-05-29T19:18:25Z",
+  "pushed": "2021-05-31T18:50:58Z"
+ },
+ {
+  "name": "cs356",
+  "description": "CS356: Networking Calculator",
+  "url": "https://github.com/sshh12/cs356",
+  "language": "JavaScript",
+  "topics": [
+   "calculator",
+   "networking"
+  ],
+  "stars": 0,
+  "created": "2021-01-31T16:09:30Z",
+  "pushed": "2021-05-12T22:53:45Z"
+ },
+ {
+  "name": "covid19db.net",
+  "description": "Repository for our SWE IDB Project (Fall 2020, 10 AM, Group 9).",
+  "url": "https://github.com/sshh12/covid19db.net",
+  "language": "JavaScript",
+  "topics": [],
+  "stars": 0,
+  "created": "2020-11-30T21:44:44Z",
+  "pushed": "2020-12-17T01:51:34Z"
+ },
+ {
+  "name": "go-pad",
+  "description": "One of many go-link services made for personal use.",
+  "url": "https://github.com/sshh12/go-pad",
+  "language": "JavaScript",
+  "topics": [
+   "golinks",
+   "rebassjs"
+  ],
+  "stars": 0,
+  "created": "2020-12-14T23:32:29Z",
+  "pushed": "2020-12-15T23:18:36Z"
+ },
+ {
+  "name": "cs373-blog",
+  "description": "",
+  "url": "https://github.com/sshh12/cs373-blog",
+  "language": "",
+  "topics": [],
+  "stars": 0,
+  "created": "2020-08-26T16:51:23Z",
+  "pushed": "2020-12-05T04:47:56Z"
+ },
+ {
+  "name": "Wiress",
+  "description": "PennApps '19",
+  "url": "https://github.com/sshh12/Wiress",
+  "language": "Java",
+  "topics": [
+   "android",
+   "audio-processing",
+   "pennapps",
+   "twilio",
+   "voip"
+  ],
+  "stars": 0,
+  "created": "2019-09-06T23:52:25Z",
+  "pushed": "2019-09-09T23:47:45Z"
+ },
+ {
+  "name": "home-assistant-sshhio",
+  "description": "Custom Home Assistant Features",
+  "url": "https://github.com/sshh12/home-assistant-sshhio",
+  "language": "Python",
+  "topics": [],
+  "stars": 0,
+  "created": "2019-09-01T01:58:28Z",
+  "pushed": "2019-09-03T14:34:16Z"
+ },
+ {
+  "name": "Videoscopic",
+  "description": "HackTogether '19",
+  "url": "https://github.com/sshh12/Videoscopic",
+  "language": "Python",
+  "topics": [
+   "chrome-extension",
+   "facial-recognition",
+   "nlp",
+   "politics",
+   "youtube"
+  ],
+  "stars": 0,
+  "created": "2019-04-21T19:14:23Z",
+  "pushed": "2019-04-21T19:16:41Z"
+ },
+ {
+  "name": "Crypto-Marketplace-Workshop",
+  "description": "A workshop for Express and MongoDB.",
+  "url": "https://github.com/sshh12/Crypto-Marketplace-Workshop",
+  "language": "JavaScript",
+  "topics": [
+   "express-js",
+   "mongodb",
+   "mongoose",
+   "workshop"
+  ],
+  "stars": 0,
+  "created": "2019-03-23T17:34:55Z",
+  "pushed": "2019-03-25T02:48:15Z"
+ },
+ {
+  "name": "OdoNet",
+  "description": "A framework for a network of advanced monitoring devices.",
+  "url": "https://github.com/sshh12/OdoNet",
+  "language": "Python",
+  "topics": [
+   "insteon",
+   "iot",
+   "motion-detection",
+   "object-recognition",
+   "raspberry-pi",
+   "security-camera",
+   "security-system",
+   "wifi-mesh"
+  ],
+  "stars": 0,
+  "created": "2019-01-01T00:36:40Z",
+  "pushed": "2019-01-19T00:07:51Z"
+ },
+ {
+  "name": "Campus-Maps",
+  "description": "HackRice '18",
+  "url": "https://github.com/sshh12/Campus-Maps",
+  "language": "JavaScript",
+  "topics": [
+   "firebase",
+   "hackathon",
+   "hackrice",
+   "react"
+  ],
+  "stars": 0,
+  "created": "2018-09-14T23:34:25Z",
+  "pushed": "2018-09-17T05:01:48Z"
+ },
+ {
+  "name": "SSHHIO-Discord-Bot",
+  "description": "A personalized discord bot.",
+  "url": "https://github.com/sshh12/SSHHIO-Discord-Bot",
+  "language": "JavaScript",
+  "topics": [
+   "discord",
+   "discord-bot",
+   "discord-js"
+  ],
+  "stars": 0,
+  "created": "2017-12-30T21:30:03Z",
+  "pushed": "2018-06-24T22:34:41Z"
+ },
+ {
+  "name": "RanchCoin",
+  "description": "A \"Cryptocurrency\" for EconFair",
+  "url": "https://github.com/sshh12/RanchCoin",
+  "language": "JavaScript",
+  "topics": [
+   "cyranch",
+   "digital-currency",
+   "firebase"
+  ],
+  "stars": 0,
+  "created": "2018-04-10T22:45:49Z",
+  "pushed": "2018-05-02T23:32:15Z"
+ },
+ {
+  "name": "FaceTweet",
+  "description": "English Social Media Site Satire Project",
+  "url": "https://github.com/sshh12/FaceTweet",
+  "language": "JavaScript",
+  "topics": [
+   "english",
+   "firebase",
+   "friendly-pix",
+   "satire"
+  ],
+  "stars": 0,
+  "created": "2018-03-07T22:44:53Z",
+  "pushed": "2018-03-21T20:46:27Z"
+ },
+ {
+  "name": "Webcam-Anomaly-Detection",
+  "description": "An FTP server that logs anomalous motion from a camera stream.",
+  "url": "https://github.com/sshh12/Webcam-Anomaly-Detection",
+  "language": "Python",
+  "topics": [
+   "anomaly-detection",
+   "ftp",
+   "keras-tensorflow",
+   "pyftpdlib",
+   "skimage",
+   "webcam"
+  ],
+  "stars": 0,
+  "created": "2017-06-04T18:51:26Z",
+  "pushed": "2017-11-03T23:42:30Z"
+ },
+ {
+  "name": "Genetic-Connect4",
+  "description": "Using evolution to evolve a minimax connect4 AI.",
+  "url": "https://github.com/sshh12/Genetic-Connect4",
+  "language": "Python",
+  "topics": [
+   "connect-four",
+   "evolution-simulation",
+   "minimax"
+  ],
+  "stars": 0,
+  "created": "2017-06-22T20:49:51Z",
+  "pushed": "2017-06-25T21:32:18Z"
+ }
+]

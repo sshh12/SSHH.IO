@@ -1,60 +1,33 @@
-import React, { useState, useEffect } from 'react';
+import SITE from '../site-data';
 import './Index.css';
 
 function CoffeeChat() {
-  const [emojis, setEmojis] = useState([]);
-  const [isHovering, setIsHovering] = useState(false);
-
-  const emojiList = ['🤖', '☕', '💬', '🚀', '💡', '🎯', '✨', '🔥', '💪', '🎉'];
-
-  useEffect(() => {
-    let interval;
-    if (isHovering) {
-      interval = setInterval(() => {
-        const newEmoji = {
-          id: Math.random(),
-          emoji: emojiList[Math.floor(Math.random() * emojiList.length)],
-          x: Math.random() * 100,
-          y: Math.random() * 100,
-        };
-        setEmojis(prev => [...prev, newEmoji]);
-
-        setTimeout(() => {
-          setEmojis(prev => prev.filter(e => e.id !== newEmoji.id));
-        }, 2000);
-      }, 150);
-    } else {
-      setEmojis([]);
-    }
-
-    return () => clearInterval(interval);
-  }, [isHovering]);
-
   // Copy is mirrored in coffeeMdBody (scripts/generate-agent-surface.mjs),
   // which feeds the prerendered /coffee-chat HTML and coffee-chat.md — keep in sync.
   return (
-    <div className="page">
+    <main className="page">
       <a href="/" className="page-back">&larr; Back</a>
       <h1 className="page-title">Coffee Chat</h1>
-      <p className="coffee-subtitle">Let's grab a virtual coffee and chat about AI, startups, or your career.</p>
+      <p className="coffee-subtitle">Let's grab a virtual coffee and chat about AI, cybersecurity, startups, or your career.</p>
 
       <div className="coffee-cta">
+        {/* data-excite: the footer (public/shear.js) reacts while this is hovered or focused */}
         <a
-          href="https://calendar.app.google/UQ1x6RLisATBm64S6"
+          href={SITE.coffeeChat.scheduleUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="cta-button"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
+          data-excite="schedule"
         >
-          Schedule a Coffee Chat ☕
+          Schedule a Coffee Chat
         </a>
       </div>
 
-      <div className="coffee-content">
+      <div className="prose">
         <h2>What I'm excited to discuss</h2>
         <ul>
           <li><strong>AI & Agents</strong> - Latest developments, practical applications, industry insights</li>
+          <li><strong>Cybersecurity</strong> - AI-powered attacks, AI-native defenses, securing agents</li>
           <li><strong>Career advice</strong> - Navigating tech careers, transitioning into AI/ML</li>
           <li><strong>Demo feedback</strong> - Get thoughts on your AI projects or startup ideas</li>
           <li><strong>Industry perspectives</strong> - AI landscape, market trends, technical challenges</li>
@@ -82,23 +55,7 @@ function CoffeeChat() {
           <li><strong>Sales pitches</strong> - This is for genuine conversation, not selling me services</li>
         </ul>
       </div>
-
-      {/* Emoji overlay */}
-      <div className="emoji-overlay">
-        {emojis.map(emoji => (
-          <div
-            key={emoji.id}
-            className="emoji-float"
-            style={{
-              left: `${emoji.x}%`,
-              top: `${emoji.y}%`,
-            }}
-          >
-            {emoji.emoji}
-          </div>
-        ))}
-      </div>
-    </div>
+    </main>
   );
 }
 

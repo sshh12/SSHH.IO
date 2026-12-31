@@ -3,7 +3,7 @@
   command = "npm run build"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "24"
 
 [[headers]]
   for = "/*"
@@ -37,11 +37,6 @@
     Content-Type = "application/linkset+json"
 
 [[headers]]
-  for = "/projects.json"
-  [headers.values]
-    Access-Control-Allow-Origin = "*"
-
-[[headers]]
   for = "/posts.json"
   [headers.values]
     Access-Control-Allow-Origin = "*"
@@ -73,19 +68,47 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# No SPA rewrites: the build emits code.html and coffee-chat.html (the Vite
-# shell with route-specific head + prerendered content), which Netlify serves
-# at /code and /coffee-chat like about.html at /about — and /code/ 301s to
-# /code for free. Don't add a "/code/" -> "/code" rule: Netlify normalizes
-# trailing slashes before matching, so it would loop.
+# No SPA rewrites: the build emits coffee-chat.html (the Vite shell with
+# route-specific head + prerendered content), which Netlify serves at
+# /coffee-chat like about.html at /about — and /coffee-chat/ 301s to
+# /coffee-chat for free. Don't add trailing-slash rules: Netlify normalizes
+# them before matching, so they would loop.
 
-# Versioned API aliases (canonical paths documented in /openapi.json)
-[[redirects]]
-  from = "/api/v1/projects.json"
-  to = "/projects.json"
-  status = 200
-
+# Versioned API alias (canonical path documented in /openapi.json)
 [[redirects]]
   from = "/api/v1/posts.json"
   to = "/posts.json"
   status = 200
+
+# Retired pages. The project gallery is now just GitHub, and contact is a button
+# on the homepage. Rules match with or without a trailing slash and pass the
+# query string on. None of these paths may exist in dist/: a file would win.
+[[redirects]]
+  from = "/code"
+  to = "https://github.com/sshh12?tab=repositories"
+  status = 301
+
+[[redirects]]
+  from = "/code.md"
+  to = "https://github.com/sshh12?tab=repositories"
+  status = 301
+
+[[redirects]]
+  from = "/projects.json"
+  to = "https://api.github.com/search/repositories?q=user:sshh12+archived:false&sort=stars&order=desc&per_page=100"
+  status = 302
+
+[[redirects]]
+  from = "/api/v1/projects.json"
+  to = "https://api.github.com/search/repositories?q=user:sshh12+archived:false&sort=stars&order=desc&per_page=100"
+  status = 302
+
+[[redirects]]
+  from = "/contact"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/contact.md"
+  to = "/"
+  status = 301

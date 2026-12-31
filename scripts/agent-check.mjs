@@ -51,12 +51,17 @@ try {
   report(ldOk, 'JSON-LD parses', `${ld.length} block(s)`);
   report(/rel="canonical"/.test(html), 'canonical link present');
   report(/type="text\/markdown"/.test(html), 'rel=alternate markdown link present');
+  // Google versions its font files. A stale preload is a wasted download.
+  const [, preload] = html.match(/rel="preload" href="([^"]+)"/) || [];
+  const [, fontCss] = html.match(/href="(https:\/\/fonts\.googleapis\.com\/css2[^"]+)"/) || [];
+  const css = await (await fetch(fontCss.replace(/&amp;/g, '&'), { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' } })).text();
+  report(css.includes(preload), 'preloaded font is the one Google serves', preload);
 } catch (e) {
   report(false, 'homepage fetch', e.message);
 }
 
 // --- per-route HTML (no route may ship the homepage's head) -----------------
-for (const path of ['/', '/code', '/coffee-chat', '/about', '/writing', '/privacy', '/developers', '/contact']) {
+for (const path of ['/', '/coffee-chat', '/about', '/writing', '/privacy', '/developers']) {
   try {
     const res = await get(path);
     const html = await res.text();
@@ -74,6 +79,7 @@ try {
   const body = await res.text();
   report(res.status === 404, '404 status for unknown path', `status ${res.status}`);
   report(/llms\.txt/.test(body) && /sitemap/.test(body), '404 body has recovery links');
+  report(/page_not_found/.test(body) && !/<!-- (shared-head|analytics|stylesheet) -->|{{email}}/.test(body), '404 template was filled in');
   const mdRes = await get('/zzz-definitely-not-a-page', { accept: 'text/markdown' });
   const mdCt = mdRes.headers.get('content-type') || '';
   report(mdRes.status === 404 && mdCt.includes('text/markdown'), '404 markdown body on Accept: text/markdown', `status ${mdRes.status}, ${mdCt}`);
@@ -119,9 +125,8 @@ const mustExist = [
   ['/sitemap.xml', 'xml'],
   ['/llms.txt', null],
   ['/llms-full.txt', null],
-  ['/projects.json', 'json'],
+  ['/posts.json', 'json'],
   ['/index.md', 'markdown'],
-  ['/code.md', 'markdown'],
   ['/writing.md', 'markdown'],
   ['/about.md', 'markdown'],
   ['/about', null],
@@ -135,9 +140,6 @@ const mustExist = [
   ['/openapi.json.md', 'markdown'],
   ['/developers', null],
   ['/developers.md', 'markdown'],
-  ['/contact', null],
-  ['/contact.md', 'markdown'],
-  ['/api/v1/projects.json', 'json'],
   ['/api/v1/posts.json', 'json'],
   ['/.well-known/mcp.json', 'json'],
   ['/server.json', 'json'],
@@ -150,6 +152,28 @@ for (const [path, expectType] of mustExist) {
     report(ok, `${path}`, `status ${res.status}, ${ct}`);
   } catch (e) {
     report(false, path, e.message);
+  }
+}
+
+// --- retired pages redirect --------------------------------------------------
+const GITHUB_REPOS = 'https://github.com/sshh12?tab=repositories';
+const GITHUB_API = 'https://api.github.com/search/repositories';
+const redirects = [
+  ['/code', 301, GITHUB_REPOS],
+  ['/code.md', 301, GITHUB_REPOS],
+  ['/projects.json', 302, GITHUB_API],
+  ['/api/v1/projects.json', 302, GITHUB_API],
+  ['/contact', 301, '/'],
+  ['/contact.md', 301, '/'],
+];
+for (const [path, status, to] of redirects) {
+  try {
+    const res = await get(path);
+    const location = (res.headers.get('location') || '').replace(BASE, '');
+    const ok = res.status === status && (to === '/' ? location === '/' : location.startsWith(to));
+    report(ok, `${path} redirects`, `status ${res.status}, to ${location}`);
+  } catch (e) {
+    report(false, `${path} redirect`, e.message);
   }
 }
 
@@ -210,6 +234,14 @@ try {
   const raw = await res.text();
   const okInit = res.ok && /serverInfo/.test(raw);
   report(okInit, 'MCP /mcp initialize', `status ${res.status}${okInit ? '' : `, body: ${raw.slice(0, 120)}`}`);
+  const call = await fetch(`${BASE}/mcp`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'search_projects', arguments: {} } }),
+    signal: AbortSignal.timeout(20000),
+  });
+  const callRaw = await call.text();
+  report(call.ok && /github\.com\/sshh12\//.test(callRaw), 'MCP search_projects lists GitHub repos', `status ${call.status}`);
   const bad = await fetch(`${BASE}/mcp`, { method: 'GET', signal: AbortSignal.timeout(15000) });
   const badCt = bad.headers.get('content-type') || '';
   report(bad.status === 405 && badCt.includes('json'), 'MCP GET returns structured JSON error', `status ${bad.status}, ${badCt}`);

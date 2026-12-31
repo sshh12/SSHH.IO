@@ -9,18 +9,20 @@ npm install
 npm run dev       # Start dev server at localhost:5173
 npm run build     # Production build → dist/
 npm run preview   # Preview production build locally
+npm run agent-check -- --base <url>   # Check a deploy (default: https://sshh.io)
 ```
 
-## Stack
-
-- **Vite** + **React** — SPA with client-side routing
-- **Plus Jakarta Sans** + **IBM Plex Mono** — typography
-- **Netlify** — hosting, redirects, headers
+The build pulls the blog archive from Substack and the repo list from GitHub, and falls back to the snapshots in `scripts/data/` when either is unreachable.
 
 ## Pages
 
-- `/` — Landing page
-- `/code` — Searchable project gallery with sort/filter
-- `/coffee-chat` — Coffee chat scheduling
-- `/contact` — Redirects to Google Form
-- `/apps/*` — Standalone mini-apps (static HTML/JS)
+- `/` — Landing page (React)
+- `/coffee-chat` — Coffee chat scheduling (React)
+- `/about`, `/writing`, `/privacy`, `/developers` — static pages written by `scripts/generate-agent-surface.mjs`
+- `/mcp` — Read-only MCP server (Netlify Function); see also `/llms.txt`
+
+`/code` redirects to [GitHub](https://github.com/sshh12?tab=repositories), and contact is by email.
+
+The theme follows the system setting. Add `?theme=light` or `?theme=dark` to force one.
+
+See [AGENTS.md](AGENTS.md) for how it all fits together.
