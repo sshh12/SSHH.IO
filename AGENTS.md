@@ -23,7 +23,7 @@ This is a personal website for Shrivu Shankar built with Vite + React. Hosted on
 | any unknown path | `public/404.html`, a template the generator fills |
 | `/mcp` | `netlify/functions/mcp.mjs`, a read-only MCP server |
 | `/code`, `/code.md`, `/projects.json`, `/api/v1/projects.json` | Retired: redirect to GitHub (`netlify.toml`) |
-| `/contact`, `/contact.md` | Retired: redirect to `/`. Contact is a button on the homepage that copies `SITE.email` and shows it in a popup |
+| `/contact`, `/contact.md` | Retired: redirect to `/`. The homepage Email button copies `SITE.email` and shows it in a popup |
 
 `src/App.jsx` picks the React view from the path. There is no client-side router: every route is a full page load.
 
@@ -51,7 +51,7 @@ This is a personal website for Shrivu Shankar built with Vite + React. Hosted on
 
 | Event | When | Parameters |
 |-------|------|------------|
-| `contact_click` | the homepage Contact button, sent by `Index.jsx` | `contact_method: 'copy_email'` (never the address) |
+| `contact_click` | the homepage Email button, sent by `Index.jsx` | `contact_method: 'copy_email'` (never the address) |
 | `booking_click` | the scheduler host in `SITE.coffeeChat.scheduleUrl` | |
 | `post_click` | `blog.sshh.io/p/<slug>` | `post_slug` |
 | `social_click` | a URL in `SITE.socials` or `SITE.profiles` (includes the RSS feed) | `network` |

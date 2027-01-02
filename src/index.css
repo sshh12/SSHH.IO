@@ -11,7 +11,6 @@
   --text-dim: light-dark(#6f6c63, #918d84);
   --accent: light-dark(#2a6b4f, #3d9e74);
   --accent-hover: light-dark(#1e5039, #4db888);
-  --accent-light: color-mix(in srgb, var(--accent) 10%, transparent);
   --on-accent: light-dark(#ffffff, #0e130f);
   --border: light-dark(#d7d2c7, #3f3d37);
   /* The marbled footer (public/shear.js). */

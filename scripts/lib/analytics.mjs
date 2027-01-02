@@ -15,7 +15,7 @@
 // Clicks: one delegated listener classifies any link by its URL, so pages need
 // no markup and a new link is tracked by existing. The listener only observes;
 // navigation never depends on gtag. auxclick covers middle-click, which opens a
-// tab without firing click. The Contact button sends its own
+// tab without firing click. The Email button sends its own
 // contact_click (src/components/Index.jsx).
 
 import SITE from '../../src/site-data.js';

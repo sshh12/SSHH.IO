@@ -537,6 +537,21 @@
   "pushed": "2019-06-23T17:43:38Z"
  },
  {
+  "name": "windows-computer-use-mcp",
+  "description": "Full computer-use for Windows over MCP: multi-monitor screen capture, scan-code keyboard/mouse input, video recording, and a play-test loop. Works in Claude Code (incl. headless -p), Claude Desktop, or any MCP client.",
+  "url": "https://github.com/sshh12/windows-computer-use-mcp",
+  "language": "Python",
+  "topics": [
+   "claude-code",
+   "computer-use",
+   "mcp",
+   "windows"
+  ],
+  "stars": 7,
+  "created": "2026-06-07T22:54:14Z",
+  "pushed": "2026-06-08T02:04:37Z"
+ },
+ {
   "name": "astro-app-nina-api",
   "description": "",
   "url": "https://github.com/sshh12/astro-app-nina-api",
@@ -584,21 +599,6 @@
   "pushed": "2018-01-04T20:33:41Z"
  },
  {
-  "name": "windows-computer-use-mcp",
-  "description": "Full computer-use for Windows over MCP: multi-monitor screen capture, scan-code keyboard/mouse input, video recording, and a play-test loop. Works in Claude Code (incl. headless -p), Claude Desktop, or any MCP client.",
-  "url": "https://github.com/sshh12/windows-computer-use-mcp",
-  "language": "Python",
-  "topics": [
-   "claude-code",
-   "computer-use",
-   "mcp",
-   "windows"
-  ],
-  "stars": 6,
-  "created": "2026-06-07T22:54:14Z",
-  "pushed": "2026-06-08T02:04:37Z"
- },
- {
   "name": "diffuser-discord-bot",
   "description": "Run deep-floyd/IF or StableDiffusion XL as a basic discord bot.",
   "url": "https://github.com/sshh12/diffuser-discord-bot",
@@ -618,7 +618,7 @@
   "name": "SSHH.IO",
   "description": "Personal website for Shrivu Shankar. Built with Vite + React, hosted on Netlify.",
   "url": "https://github.com/sshh12/SSHH.IO",
-  "language": "HTML",
+  "language": "JavaScript",
   "topics": [
    "gulp",
    "nodejs",
@@ -627,7 +627,7 @@
   ],
   "stars": 4,
   "created": "2018-06-20T15:36:32Z",
-  "pushed": "2026-11-08T23:07:17Z"
+  "pushed": "2026-12-31T03:51:29Z"
  },
  {
   "name": "hermes",
@@ -729,7 +729,7 @@
   "topics": [],
   "stars": 2,
   "created": "2026-11-11T02:57:33Z",
-  "pushed": "2026-12-24T14:50:02Z"
+  "pushed": "2027-01-02T02:19:33Z"
  },
  {
   "name": "nanojev",
@@ -1130,7 +1130,7 @@
   ],
   "stars": 0,
   "created": "2026-12-22T05:31:07Z",
-  "pushed": "2026-12-22T05:53:50Z"
+  "pushed": "2027-01-01T08:40:08Z"
  },
  {
   "name": "launder-wm",
